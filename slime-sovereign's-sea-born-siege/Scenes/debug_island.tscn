@@ -1,0 +1,86 @@
+[gd_scene load_steps=15 format=3 uid="uid://jowug7e767d8"]
+
+[ext_resource type="Script" uid="uid://b5i8tggbehqf1" path="res://Scripts/lv_one.gd" id="1_5g1ty"]
+[ext_resource type="MeshLibrary" uid="uid://c1uh0yg7bma1s" path="res://MeshLib/DubugTerrainLib.tres" id="1_fal2h"]
+[ext_resource type="PackedScene" uid="uid://bscd1kl3l6rus" path="res://Scenes/player.tscn" id="3_n4htj"]
+[ext_resource type="Script" uid="uid://c3i21loyxg5g7" path="res://Scripts/multiplayer_spawner.gd" id="5_n4htj"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jn5gh"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_fal2h"]
+sky_material = SubResource("ProceduralSkyMaterial_jn5gh")
+
+[sub_resource type="Environment" id="Environment_5g1ty"]
+background_mode = 2
+sky = SubResource("Sky_fal2h")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_yxkxd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jn5gh"]
+albedo_color = Color(0.0322746, 0.42106, 1.92523e-07, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ntjra"]
+material = SubResource("StandardMaterial3D_jn5gh")
+size = Vector3(50, 0.2, 50)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yxkxd"]
+size = Vector3(50, 0.2, 50)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5g1ty"]
+albedo_color = Color(0.462745, 1, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_n4htj"]
+material = SubResource("StandardMaterial3D_5g1ty")
+size = Vector3(16, 6, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hcinc"]
+size = Vector3(16, 6, 0.5)
+
+[node name="Level_One" type="Node3D"]
+script = ExtResource("1_5g1ty")
+
+[node name="GridMap" type="GridMap" parent="."]
+mesh_library = ExtResource("1_fal2h")
+cell_size = Vector3(1, 1, 1)
+cell_center_y = false
+data = {
+"cells": PackedInt32Array(-262144, 65535, 2, 65547, 0, 9, 65547, 65535, 9, 65547, 65534, 9, 65547, 65533, 9, 65547, 65532, 9, 65547, 65530, 655366, 65547, 65529, 655366, 65547, 65527, 655365, 65547, 65526, 655365, 65547, 65523, 655367, 65547, 65522, 655367, 65544, 65519, 655364, 65544, 65518, 655364, 65540, 65517, 1441800, 65539, 65517, 1441800, 65538, 65517, 1441800, 131083, 65532, 655369, 131083, 65533, 655369, 131083, 65534, 655369, 131083, 65535, 655369, 131083, 0, 655369, 196619, 65533, 655369, 196619, 65534, 655369, 196619, 65535, 655369, 196619, 65532, 655369, 196619, 0, 655369, 65524, 0, 9, 65524, 65535, 9, 65524, 65534, 9, 65524, 65533, 9, 131060, 65533, 9, 131060, 65532, 9, 131060, 65531, 9, 131060, 65530, 9, 65524, 65532, 9, 65524, 65531, 9, 131060, 65529, 9, 131060, 65528, 9)
+}
+metadata/_editor_floor_ = Vector3(0, 1, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_5g1ty")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Floor" type="StaticBody3D" parent="."]
+visible = false
+physics_material_override = SubResource("PhysicsMaterial_yxkxd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("BoxMesh_ntjra")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("BoxShape3D_yxkxd")
+
+[node name="Wall" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.03888, 4.85561)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wall"]
+mesh = SubResource("BoxMesh_n4htj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall"]
+shape = SubResource("BoxShape3D_hcinc")
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("uid://bscd1kl3l6rus")
+spawn_path = NodePath("..")
+script = ExtResource("5_n4htj")
+netPlayer = ExtResource("3_n4htj")

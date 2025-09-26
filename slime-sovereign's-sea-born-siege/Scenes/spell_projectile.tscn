@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://dxd8mjkgfcjf5"]
+
+[ext_resource type="Script" uid="uid://dswnj75iwvads" path="res://Scripts/spell_projectile.gd" id="1_ewxyn"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_sbcti"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ewxyn"]
+albedo_color = Color(0.87451, 0.686275, 0.141176, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_sbcti"]
+material = SubResource("StandardMaterial3D_ewxyn")
+
+[node name="SpellProjectile" type="RigidBody3D"]
+script = ExtResource("1_ewxyn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_sbcti")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_sbcti")

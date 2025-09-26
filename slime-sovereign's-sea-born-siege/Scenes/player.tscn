@@ -1,0 +1,43 @@
+[gd_scene load_steps=9 format=3 uid="uid://bscd1kl3l6rus"]
+
+[ext_resource type="Script" uid="uid://cap77qcxl5wn4" path="res://Scripts/player.gd" id="1_3au0q"]
+[ext_resource type="PackedScene" uid="uid://btrtvdrwacej0" path="res://Scenes/player_cam_controller.tscn" id="2_gnh0r"]
+[ext_resource type="Script" uid="uid://bjsnx66s5jumr" path="res://Scripts/spell_spawner.gd" id="3_gnh0r"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ntjra"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fal2h"]
+albedo_color = Color(1, 0, 0.137255, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_yxkxd"]
+material = SubResource("StandardMaterial3D_fal2h")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gnh0r"]
+albedo_color = Color(1, 0.180392, 0.0666667, 1)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_gnh0r"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_3au0q")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_ntjra")
+
+[node name="PlayerCamController" parent="." instance=ExtResource("2_gnh0r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_yxkxd")
+
+[node name="SpellSpawner" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.464235, -1.64269)
+script = ExtResource("3_gnh0r")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="SpellSpawner"]
+material = SubResource("StandardMaterial3D_gnh0r")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_gnh0r")

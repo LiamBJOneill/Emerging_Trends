@@ -1,0 +1,93 @@
+[gd_scene load_steps=6 format=3 uid="uid://4i7rrjy5gk2p"]
+
+[ext_resource type="Texture2D" uid="uid://b523hqixv7qg1" path="res://Textures/MainMenuBackground.png" id="1_1ehe0"]
+[ext_resource type="Script" uid="uid://dsd8wvcos8qb7" path="res://Scripts/main_menu.gd" id="1_ce3w2"]
+[ext_resource type="PackedScene" uid="uid://d4jjufip5jb34" path="res://Scenes/ui_connection.tscn" id="2_1ehe0"]
+[ext_resource type="Script" uid="uid://brhayfdun58ks" path="res://Scripts/btn_start.gd" id="3_1ehe0"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_48xlc"]
+font_size = 46
+font_color = Color(0.1254902, 0.6392157, 1, 1)
+outline_size = 5
+outline_color = Color(0.06592992, 0.06592992, 0.06592992, 1)
+
+[node name="NewMainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_ce3w2")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -9.0
+offset_top = -7.0
+offset_right = 1160.0
+offset_bottom = 657.0
+texture = ExtResource("1_1ehe0")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 349.0
+offset_top = 76.0
+offset_right = 776.0
+offset_bottom = 220.0
+text = "Slime Sovereign's
+Sea-borne Siege"
+label_settings = SubResource("LabelSettings_48xlc")
+horizontal_alignment = 1
+
+[node name="UI_Connection" parent="." instance=ExtResource("2_1ehe0")]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 381.0
+offset_right = 276.0
+offset_bottom = 484.0
+
+[node name="Level_Select" type="ItemList" parent="."]
+layout_mode = 0
+offset_left = 498.0
+offset_top = 332.0
+offset_right = 625.0
+offset_bottom = 399.0
+item_count = 2
+item_0/text = "Level 1: Castle"
+item_1/text = "Level 2: Ship"
+
+[node name="btnStart" type="Button" parent="."]
+layout_mode = 0
+offset_left = 336.0
+offset_top = 511.0
+offset_right = 794.0
+offset_bottom = 585.0
+text = "Start"
+script = ExtResource("3_1ehe0")
+
+[node name="colour_control" type="Control" parent="."]
+anchors_preset = 0
+offset_left = 905.0
+offset_top = 371.0
+offset_right = 905.0
+offset_bottom = 371.0
+
+[node name="lblColourPicker" type="Label" parent="colour_control"]
+layout_mode = 0
+offset_right = 150.0
+offset_bottom = 23.0
+text = "Choose your colour"
+
+[node name="ColourPicker" type="ColorRect" parent="colour_control"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 25.0
+offset_right = 132.0
+offset_bottom = 144.0
+color = Color(1, 0.1254902, 0.16862746, 1)
+
+[node name="LineEdit" type="LineEdit" parent="."]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 510.0
+offset_right = 245.0
+offset_bottom = 541.0

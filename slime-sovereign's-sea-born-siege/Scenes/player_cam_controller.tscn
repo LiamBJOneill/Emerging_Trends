@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://btrtvdrwacej0"]
+
+[ext_resource type="Script" uid="uid://c357kr7h1jxha" path="res://Scripts/player_cam.gd" id="1_f2lda"]
+[ext_resource type="Script" uid="uid://bjsnx66s5jumr" path="res://Scripts/spell_spawner.gd" id="2_x6btd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1hpe8"]
+albedo_color = Color(1, 0.180392, 0.0666667, 1)
+
+[node name="PlayerCamController" type="SpringArm3D"]
+spring_length = 3.0
+script = ExtResource("1_f2lda")
+
+[node name="PlayerCam" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.8660253, 0.50000024, 0, -0.50000024, 0.8660253, 0, 0, 0)
+current = true
+
+[node name="SpellSpawner" type="Node3D" parent="PlayerCam"]
+transform = Transform3D(1, 0, 0, 0, 0.8660252, -0.5000002, 0, 0.5000002, 0.8660252, 0, -0.9491567, -2.4448113)
+script = ExtResource("2_x6btd")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="PlayerCam/SpellSpawner"]
+material = SubResource("StandardMaterial3D_1hpe8")
