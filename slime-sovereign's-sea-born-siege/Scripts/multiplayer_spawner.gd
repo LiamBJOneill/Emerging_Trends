@@ -15,6 +15,11 @@ func summon_player(id : int) -> void :
 	player.name = newName
 	
 	#player.playerShoulderCam.make_current()
-	#player.postion = Vector3(0,0,3)
+	#player.global_position = Vector3(33333,3333,33333)
 	get_node(spawn_path).add_child(player)
+	
+	
+	#player.position = Vector3(33333,3333,33333)
+	print(player.position)
+	#get_node(spawn_path).get_child(-1).postion
 	#print(player.playerShoulderCam)

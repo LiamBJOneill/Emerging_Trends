@@ -22,7 +22,7 @@ func _ready() -> void:
 func _enter_tree() -> void:
 	set_multiplayer_authority(name.to_int())
 
-func	 _physics_process(_delta : float) -> void:
+func _physics_process(_delta : float) -> void:
 	if(!is_multiplayer_authority()):
 		return
 	
@@ -30,8 +30,8 @@ func	 _physics_process(_delta : float) -> void:
 	if (Input.is_action_just_pressed("Cast") == true):
 		print($PlayerCamController.global_position)
 		print($PlayerCamController.global_rotation)
-		#$PlayerCamController.get_child(0).get_child(0).castSpell(global_rotation)
-		$SpellSpawner.castSpell($PlayerCamController.global_rotation)
+		$PlayerCamController.get_child(0).get_child(0).castSpell.rpc(-playerShoulderCam.global_rotation.y)
+		#$SpellSpawner.castSpell.rpc($PlayerCamController.global_rotation)
 	
 	#Movement Block
 	if (Input.is_action_just_pressed("Jump") == true):

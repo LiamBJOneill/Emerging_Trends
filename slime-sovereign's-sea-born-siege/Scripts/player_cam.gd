@@ -5,6 +5,8 @@ var camPitch : float
 const camPitchBounds : Dictionary = {"max" : 0, "min" : -PI/4} # make dependant on zoom later
 const camRotationMod : float = 100 # need to make dependant on screen size or something later
 
+@export var spellSpawnerPos : Vector3
+
 func _ready():
 	if (is_multiplayer_authority()):
 		#$PlayerCam.make_current()
@@ -19,6 +21,7 @@ func rotateCam(event : InputEventMouseMotion) -> void:
 		$PlayerCam.rotation.x = clamp($PlayerCam.rotation.x, camPitchBounds["min"], camPitchBounds["max"])
 		$PlayerCam.rotation.y = 0
 		$PlayerCam.rotation.z = 0
+		spellSpawnerPos = $PlayerCam/SpellSpawner.global_position
 
 func zoomCam(event : InputEventMouseButton) -> void:
 	if (event.button_index == MOUSE_BUTTON_WHEEL_UP):
@@ -35,3 +38,5 @@ func _input(event : InputEvent) -> void:
 
 	if (event is InputEventMouseButton):
 		zoomCam(event)
+func _process(_delta: float) -> void:
+	$PlayerCam/SpellSpawner.global_position = spellSpawnerPos

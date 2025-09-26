@@ -15,8 +15,12 @@ transform = Transform3D(1, 0, 0, 0, 0.8660253, 0.50000024, 0, -0.50000024, 0.866
 current = true
 
 [node name="SpellSpawner" type="Node3D" parent="PlayerCam"]
-transform = Transform3D(1, 0, 0, 0, 0.8660252, -0.5000002, 0, 0.5000002, 0.8660252, 0, -0.9491567, -2.4448113)
+transform = Transform3D(1, 0, 0, 0, 0.8660252, -0.5000002, 0, 0.5000002, 0.8660252, 0, 0.62933314, -5.178834)
 script = ExtResource("2_x6btd")
 
 [node name="CSGSphere3D" type="CSGSphere3D" parent="PlayerCam/SpellSpawner"]
 material = SubResource("StandardMaterial3D_1hpe8")
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="PlayerCam/SpellSpawner"]
+_spawnable_scenes = PackedStringArray("uid://dxd8mjkgfcjf5")
+spawn_path = NodePath("..")
