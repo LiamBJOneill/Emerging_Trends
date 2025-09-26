@@ -1,8 +1,9 @@
-[gd_scene load_steps=9 format=3 uid="uid://bscd1kl3l6rus"]
+[gd_scene load_steps=10 format=3 uid="uid://bscd1kl3l6rus"]
 
 [ext_resource type="Script" uid="uid://cap77qcxl5wn4" path="res://Scripts/player.gd" id="1_3au0q"]
 [ext_resource type="PackedScene" uid="uid://btrtvdrwacej0" path="res://Scenes/player_cam_controller.tscn" id="2_gnh0r"]
 [ext_resource type="Script" uid="uid://bjsnx66s5jumr" path="res://Scripts/spell_spawner.gd" id="3_gnh0r"]
+[ext_resource type="PackedScene" uid="uid://dxd8mjkgfcjf5" path="res://Scenes/spell_projectile.tscn" id="4_vgqql"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ntjra"]
 
@@ -35,9 +36,14 @@ mesh = SubResource("CapsuleMesh_yxkxd")
 [node name="SpellSpawner" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.464235, -1.64269)
 script = ExtResource("3_gnh0r")
+netSpell = ExtResource("4_vgqql")
 
 [node name="CSGSphere3D" type="CSGSphere3D" parent="SpellSpawner"]
 material = SubResource("StandardMaterial3D_gnh0r")
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="SpellSpawner"]
+_spawnable_scenes = PackedStringArray("uid://dxd8mjkgfcjf5")
+spawn_path = NodePath("../..")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_gnh0r")

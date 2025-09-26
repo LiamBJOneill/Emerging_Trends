@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://dxd8mjkgfcjf5"]
+[gd_scene load_steps=6 format=3 uid="uid://dxd8mjkgfcjf5"]
 
 [ext_resource type="Script" uid="uid://dswnj75iwvads" path="res://Scripts/spell_projectile.gd" id="1_ewxyn"]
 
@@ -10,6 +10,11 @@ albedo_color = Color(0.87451, 0.686275, 0.141176, 1)
 [sub_resource type="SphereMesh" id="SphereMesh_sbcti"]
 material = SubResource("StandardMaterial3D_ewxyn")
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_tmk15"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
 [node name="SpellProjectile" type="RigidBody3D"]
 script = ExtResource("1_ewxyn")
 
@@ -18,3 +23,6 @@ shape = SubResource("SphereShape3D_sbcti")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 mesh = SubResource("SphereMesh_sbcti")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_tmk15")

@@ -1,5 +1,6 @@
 extends Node3D
 
+@export var netSpell : PackedScene
 var spellBase = preload("res://Scenes/spell_projectile.tscn")
 
 func castSpell(playerRot:Vector3) -> void:
