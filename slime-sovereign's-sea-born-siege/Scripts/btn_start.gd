@@ -12,7 +12,7 @@ func _button_pressed() -> void:
 		print(ip)
 		Connect.start_client(ip)
 	#Insert
-	get_tree().change_scene_to_file("res://Scenes/debug_island.tscn")
+	get_tree().change_scene_to_file("res://Scenes/level_two.tscn")
 	#$"../Title".visable = false
 	#$"../UI_Connection".visable = false
 	#$"../colour_control".visable = false
