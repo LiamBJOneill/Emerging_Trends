@@ -28,14 +28,10 @@ func _physics_process(_delta : float) -> void:
 	
 	#Spell Block
 	if (Input.is_action_just_pressed("Cast") == true):
-		print($PlayerCamController.global_position)
-		print($PlayerCamController.global_rotation)
 		$PlayerCamController.get_child(0).get_child(0).castSpell.rpc(-playerShoulderCam.global_rotation.y)
-		#$SpellSpawner.castSpell.rpc($PlayerCamController.global_rotation)
 	
 	#Movement Block
 	if (Input.is_action_just_pressed("Jump") == true):
-		print("player " + name + " has jumped.")
 		velocity.y = jumpSpeed
 
 	if (Input.is_anything_pressed() == true):

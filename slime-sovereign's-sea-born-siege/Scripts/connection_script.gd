@@ -1,7 +1,5 @@
 extends Node
 
-#connection stuff
-#const IP_ADDRESS : String = "47.54.225.67"
 const PORT : int = 36676
 
 var peer : ENetMultiplayerPeer
@@ -27,4 +25,3 @@ func start_client(ip : String) -> void:
 		multiplayer.multiplayer_peer = peer
 	else:
 		print("Conction Error number "+ str(error)+ ": " + error_string(error))
-# end of connection stuff

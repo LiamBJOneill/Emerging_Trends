@@ -9,11 +9,7 @@ func _button_pressed() -> void:
 	else:
 		var ip : String
 		ip = $"../ipBox".text
-		print(ip)
+		print(ip) # change befive final build, great for testin thow
 		Connect.start_client(ip)
-	#Insert
+	#Insert switch case later for more levels
 	get_tree().change_scene_to_file("res://Scenes/debug_island.tscn")
-	#$"../Title".visable = false
-	#$"../UI_Connection".visable = false
-	#$"../colour_control".visable = false
-	#$"../Level_Select".visible = false

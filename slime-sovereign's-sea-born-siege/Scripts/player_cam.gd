@@ -5,13 +5,7 @@ var camPitch : float
 const camPitchBounds : Dictionary = {"max" : 0, "min" : -PI/4} # make dependant on zoom later
 const camRotationMod : float = 100 # need to make dependant on screen size or something later
 
-@export var spellSpawnerPos : Vector3
-
-func _ready():
-	if (is_multiplayer_authority()):
-		#$PlayerCam.make_current()
-		pass
-	pass
+@export var spellSpawnerPos : Vector3 # this whole situation is not workin as intendid but still kinda interestin
 
 func rotateCam(event : InputEventMouseMotion) -> void:
 		camYaw = event.relative[0]
