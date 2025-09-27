@@ -29,6 +29,10 @@ shape = SubResource("CapsuleShape3D_ntjra")
 
 [node name="PlayerCamController" parent="." instance=ExtResource("2_gnh0r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+collision_mask = 0
+
+[node name="CSGSphere3D" parent="PlayerCamController/PlayerCam/SpellSpawner" index="0"]
+visible = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 mesh = SubResource("CapsuleMesh_yxkxd")
@@ -47,3 +51,5 @@ spawn_path = NodePath("../..")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_gnh0r")
+
+[editable path="PlayerCamController"]
