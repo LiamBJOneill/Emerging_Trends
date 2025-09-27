@@ -55,8 +55,16 @@ material = SubResource("StandardMaterial3D_1hpe8")
 _spawnable_scenes = PackedStringArray("uid://dxd8mjkgfcjf5")
 spawn_path = NodePath("..")
 
+[node name="PlayerCam" parent="PlayerCamController" index="0"]
+transform = Transform3D(1, 0, 0, 0, 0.8660253, 0.50000024, 0, -0.50000024, 0.8660253, 0, 0.54036283, 0.49839866)
+
+[node name="CSGSphere3D" parent="PlayerCamController/PlayerCam/SpellSpawner" index="0"]
+visible = false
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 mesh = SubResource("CapsuleMesh_yxkxd")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_gnh0r")
+
+[editable path="PlayerCamController"]
