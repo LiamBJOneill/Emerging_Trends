@@ -1,10 +1,11 @@
-[gd_scene load_steps=18 format=3 uid="uid://dctoj4ywc8b6"]
+[gd_scene load_steps=19 format=3 uid="uid://dctoj4ywc8b6"]
 
-[ext_resource type="Script" uid="uid://b1mldb7bqe4d8" path="res://level_two.gd" id="1_hwt33"]
+[ext_resource type="Script" path="res://level_two.gd" id="1_hwt33"]
 [ext_resource type="PackedScene" uid="uid://xyqeo2yx33o8" path="res://hillandwaterplane.glb" id="2_8jpcs"]
 [ext_resource type="Script" uid="uid://c3i21loyxg5g7" path="res://Scripts/multiplayer_spawner.gd" id="3_7ycwu"]
 [ext_resource type="PackedScene" uid="uid://bscd1kl3l6rus" path="res://Scenes/player.tscn" id="4_ye0dk"]
 [ext_resource type="PackedScene" uid="uid://cbu6i3p1u8png" path="res://castle.blend" id="5_8jpcs"]
+[ext_resource type="PackedScene" uid="uid://1odava1vie1v" path="res://Scenes/slime.tscn" id="6_7ycwu"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_t1jg6"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -120,5 +121,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -46.73635, 0)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="hillandwaterplane/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_hwt33")
 
+[node name="Slime" parent="." instance=ExtResource("6_7ycwu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.785477, -36.108543, -63.199333)
+
 [editable path="castle"]
 [editable path="hillandwaterplane"]
+[editable path="Slime"]
+[editable path="Slime/slimeguy/body"]

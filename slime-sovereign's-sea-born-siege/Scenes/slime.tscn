@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://1odava1vie1v"]
+
+[ext_resource type="Script" uid="uid://b8bq1yr6mv21w" path="res://Scripts/slime.gd" id="1_swwnm"]
+[ext_resource type="PackedScene" uid="uid://bqpnsmqfc1x6m" path="res://slim1.glb" id="2_aiwxb"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_paq7w"]
+
+[node name="Slime" type="Node3D"]
+
+[node name="slimeguy" type="CharacterBody3D" parent="."]
+script = ExtResource("1_swwnm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="slimeguy"]
+transform = Transform3D(2.8, 0, 0, 0, 2.8, 0, 0, 0, 2.8, 0, 0, 0)
+shape = SubResource("SphereShape3D_paq7w")
+
+[node name="body" parent="slimeguy" instance=ExtResource("2_aiwxb")]
+
+[editable path="slimeguy/body"]

@@ -1,8 +1,9 @@
-[gd_scene load_steps=15 format=3 uid="uid://jowug7e767d8"]
+[gd_scene load_steps=16 format=3 uid="uid://jowug7e767d8"]
 
 [ext_resource type="Script" uid="uid://b5i8tggbehqf1" path="res://Scripts/lv_one.gd" id="1_5g1ty"]
 [ext_resource type="MeshLibrary" uid="uid://c1uh0yg7bma1s" path="res://MeshLib/DubugTerrainLib.tres" id="1_fal2h"]
 [ext_resource type="PackedScene" uid="uid://bscd1kl3l6rus" path="res://Scenes/player.tscn" id="3_n4htj"]
+[ext_resource type="PackedScene" uid="uid://1odava1vie1v" path="res://Scenes/slime.tscn" id="5_1enbc"]
 [ext_resource type="Script" uid="uid://c3i21loyxg5g7" path="res://Scripts/multiplayer_spawner.gd" id="5_n4htj"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jn5gh"]
@@ -84,3 +85,6 @@ _spawnable_scenes = PackedStringArray("uid://bscd1kl3l6rus")
 spawn_path = NodePath("..")
 script = ExtResource("5_n4htj")
 netPlayer = ExtResource("3_n4htj")
+
+[node name="Slime" parent="." instance=ExtResource("5_1enbc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0119944, 1.2799628, -7.900382)

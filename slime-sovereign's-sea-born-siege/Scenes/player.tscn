@@ -29,7 +29,9 @@ shape = SubResource("CapsuleShape3D_ntjra")
 
 [node name="PlayerCamController" parent="." instance=ExtResource("2_gnh0r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
-collision_mask = 0
+
+[node name="PlayerCam" parent="PlayerCamController" index="0"]
+transform = Transform3D(1, 0, 0, 0, 0.8660253, 0.50000024, 0, -0.50000024, 0.8660253, 0, 0.54036283, 0.49839866)
 
 [node name="CSGSphere3D" parent="PlayerCamController/PlayerCam/SpellSpawner" index="0"]
 visible = false
