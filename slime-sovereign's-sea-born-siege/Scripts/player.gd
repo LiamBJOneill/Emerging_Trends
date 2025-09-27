@@ -13,6 +13,7 @@ var inputRaw : Vector2
 var playerMove : Vector3
 var speedTarget : float
 var playerShoulderCam : Camera3D
+var playerColour : Color
 
 func _ready() -> void:
 	if(!is_multiplayer_authority()):

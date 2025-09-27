@@ -1,3 +1,9 @@
 extends Node
 var lameCam : bool = false
 const lameCamColours : Dictionary = {"lame" : Color(0.172, 1.096, 0.0), "cool" : Color(1.096, 0.125, 0.0)}
+const playerColours : Array = [Color(1.0, 0.125, 0.169),
+Color(0.063, 0.125, 0.961), Color(0.172, 1.096, 0.0),
+Color(0.596, 0.0, 1.0), Color(1.0, 1.0, 0.0),
+Color(1.0, 0.125, 0.961), Color(0.899, 0.565, 0.0)]
+var playerColourChoice : Color
+var sudoGuid : int = 11
