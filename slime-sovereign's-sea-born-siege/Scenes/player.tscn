@@ -1,19 +1,15 @@
-[gd_scene load_steps=9 format=3 uid="uid://bscd1kl3l6rus"]
+[gd_scene load_steps=10 format=3 uid="uid://bscd1kl3l6rus"]
 
 [ext_resource type="Script" uid="uid://cap77qcxl5wn4" path="res://Scripts/player.gd" id="1_3au0q"]
 [ext_resource type="Script" uid="uid://c357kr7h1jxha" path="res://Scripts/player_cam.gd" id="2_6t5aa"]
 [ext_resource type="Script" uid="uid://bjsnx66s5jumr" path="res://Scripts/spell_spawner.gd" id="3_vgqql"]
+[ext_resource type="PackedScene" uid="uid://bi3xiue68tr74" path="res://Scenes/man_first_attempt.tscn" id="4_vgqql"]
+[ext_resource type="AudioStream" uid="uid://cdyyspga0sd3l" path="res://Sound/FX/bubble_shoot.wav" id="5_fkybt"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ntjra"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1hpe8"]
 albedo_color = Color(1, 0.180392, 0.0666667, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fal2h"]
-albedo_color = Color(1, 0, 0.137255, 1)
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_yxkxd"]
-material = SubResource("StandardMaterial3D_fal2h")
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_gnh0r"]
 properties/0/path = NodePath(".:position")
@@ -29,6 +25,12 @@ properties/3/path = NodePath("PlayerCamController/PlayerCam:rotation")
 properties/3/spawn = true
 properties/3/replication_mode = 1
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_x3wgy"]
+random_pitch = 1.6
+random_volume_offset_db = 3.0
+streams_count = 1
+stream_0/stream = ExtResource("5_fkybt")
+
 [node name="Player" type="CharacterBody3D"]
 script = ExtResource("1_3au0q")
 
@@ -36,16 +38,16 @@ script = ExtResource("1_3au0q")
 shape = SubResource("CapsuleShape3D_ntjra")
 
 [node name="PlayerCamController" type="SpringArm3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 2, 0)
 spring_length = 3.0
 script = ExtResource("2_6t5aa")
 
 [node name="PlayerCam" type="Camera3D" parent="PlayerCamController"]
-transform = Transform3D(1, 0, 0, 0, 0.8660253, 0.50000024, 0, -0.50000024, 0.8660253, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 0.9923859, -0.12316848, 0, 0.12316848, 0.9923859, 0, -0.29072452, 2.5841854)
 current = true
 
 [node name="SpellSpawner" type="Node3D" parent="PlayerCamController/PlayerCam"]
-transform = Transform3D(1, 0, 0, 0, 0.8660252, -0.5000002, 0, 0.5000002, 0.8660252, 0, 0.62933314, -5.178834)
+transform = Transform3D(1, 0, 0, 0, 0.93969244, -0.34202018, 0, 0.34202018, 0.93969244, 0, -0.046351194, -6.2190046)
 script = ExtResource("3_vgqql")
 
 [node name="CSGSphere3D" type="CSGSphere3D" parent="PlayerCamController/PlayerCam/SpellSpawner"]
@@ -55,16 +57,16 @@ material = SubResource("StandardMaterial3D_1hpe8")
 _spawnable_scenes = PackedStringArray("uid://dxd8mjkgfcjf5")
 spawn_path = NodePath("..")
 
-[node name="PlayerCam" parent="PlayerCamController" index="0"]
-transform = Transform3D(1, 0, 0, 0, 0.8660253, 0.50000024, 0, -0.50000024, 0.8660253, 0, 0.54036283, 0.49839866)
-
-[node name="CSGSphere3D" parent="PlayerCamController/PlayerCam/SpellSpawner" index="0"]
-visible = false
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = SubResource("CapsuleMesh_yxkxd")
-
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_gnh0r")
 
-[editable path="PlayerCamController"]
+[node name="ManFirstAttempt" parent="." instance=ExtResource("4_vgqql")]
+transform = Transform3D(-4.371139e-08, 0, 1, 2.9802322e-08, 0.99999994, 0, -0.99999994, 2.9802322e-08, -4.371139e-08, 0, 0.60000014, 2.3841858e-07)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamRandomizer_x3wgy")
+max_polyphony = 16
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamRandomizer_x3wgy")
+max_polyphony = 16

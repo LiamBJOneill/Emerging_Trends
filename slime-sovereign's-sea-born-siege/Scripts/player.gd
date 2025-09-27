@@ -28,6 +28,7 @@ func _physics_process(_delta : float) -> void:
 	
 	#Spell Block
 	if (Input.is_action_just_pressed("Cast") == true):
+		$AudioStreamPlayer.play()
 		$PlayerCamController.get_child(0).get_child(0).castSpell.rpc(-playerShoulderCam.global_rotation.y)
 	
 	#Movement Block

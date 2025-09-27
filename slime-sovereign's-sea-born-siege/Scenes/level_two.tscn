@@ -1,6 +1,6 @@
 [gd_scene load_steps=19 format=3 uid="uid://dctoj4ywc8b6"]
 
-[ext_resource type="Script" path="res://level_two.gd" id="1_hwt33"]
+[ext_resource type="Script" uid="uid://b1mldb7bqe4d8" path="res://level_two.gd" id="1_hwt33"]
 [ext_resource type="PackedScene" uid="uid://xyqeo2yx33o8" path="res://hillandwaterplane.glb" id="2_8jpcs"]
 [ext_resource type="Script" uid="uid://c3i21loyxg5g7" path="res://Scripts/multiplayer_spawner.gd" id="3_7ycwu"]
 [ext_resource type="PackedScene" uid="uid://bscd1kl3l6rus" path="res://Scenes/player.tscn" id="4_ye0dk"]

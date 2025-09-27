@@ -19,6 +19,7 @@ scale = Vector2(1.46405, 1.4926)
 [node name="btnServer" type="Button" parent="Connection_Container"]
 layout_mode = 2
 toggle_mode = true
+button_pressed = true
 button_group = ExtResource("2_lotfx")
 text = "Host"
 
