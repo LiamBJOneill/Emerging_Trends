@@ -3,7 +3,7 @@ extends SpringArm3D
 var camYaw : float
 var camPitch : float
 var localLameCam : bool = false
-const camPitchBounds : Dictionary = {"max" : PI/16, "min" : -PI/4} # make dependant on zoom later
+const camPitchBounds : Dictionary = {"max" : PI * 13/16, "min" : -PI/4} # make dependant on zoom later
 const camRotationMod : float = 100 # need to make dependant on screen size or something later
 
 
@@ -13,11 +13,12 @@ func _ready() -> void:
 func rotateCam(event : InputEventMouseMotion) -> void:
 		camYaw = event.relative[0]
 		camPitch = event.relative[1]
-		rotate_y(camYaw/camRotationMod)
 		if (localLameCam):
 			$PlayerCam.rotate_x(-camPitch/camRotationMod)
+			rotate_y(-camYaw/camRotationMod)
 		else:
 			$PlayerCam.rotate_x(camPitch/camRotationMod)
+			$PlayerCam.rotate_y(camYaw/camRotationMod)
 		$PlayerCam.rotation.x = clamp($PlayerCam.rotation.x, camPitchBounds["min"], camPitchBounds["max"])
 		$PlayerCam.rotation.y = 0
 		$PlayerCam.rotation.z = 0
