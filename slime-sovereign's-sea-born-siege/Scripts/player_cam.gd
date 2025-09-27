@@ -18,7 +18,7 @@ func rotateCam(event : InputEventMouseMotion) -> void:
 			rotate_y(-camYaw/camRotationMod)
 		else:
 			$PlayerCam.rotate_x(camPitch/camRotationMod)
-			$PlayerCam.rotate_y(camYaw/camRotationMod)
+			rotate_y(camYaw/camRotationMod)
 		$PlayerCam.rotation.x = clamp($PlayerCam.rotation.x, camPitchBounds["min"], camPitchBounds["max"])
 		$PlayerCam.rotation.y = 0
 		$PlayerCam.rotation.z = 0
