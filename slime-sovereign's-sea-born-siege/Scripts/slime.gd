@@ -27,7 +27,6 @@ func _physics_process(_delta : float) -> void:
 		velocity.z = move_toward(velocity.z, (targetPos.z - self.global_position.z)*speedCap, acceleration)
 		velocity.y = move_toward(velocity.y, (targetPos.y - self.global_position.y)*speedCap, acceleration)
 		look_at(targetPos) 
-		print(velocity)
 	else:
 		velocity.x = move_toward(velocity.x, 0, friction)
 		velocity.z = move_toward(velocity.z, 0, friction)
