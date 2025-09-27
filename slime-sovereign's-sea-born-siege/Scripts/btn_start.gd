@@ -18,6 +18,6 @@ func _button_pressed() -> void:
 		0:
 			get_tree().change_scene_to_file("res://Scenes/debug_island.tscn")
 		1:
-			get_tree().change_scene_to_file("res://Scenes/WillBeCastle")
+			get_tree().change_scene_to_file("res://Scenes/level_two.tscn")
 		_:
 			print("Error not a level.")
