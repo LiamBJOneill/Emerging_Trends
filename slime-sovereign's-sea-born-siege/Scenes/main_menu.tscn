@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=3 uid="uid://4i7rrjy5gk2p"]
+[gd_scene load_steps=7 format=3 uid="uid://4i7rrjy5gk2p"]
 
 [ext_resource type="Texture2D" uid="uid://b523hqixv7qg1" path="res://Textures/MainMenuBackground.png" id="1_1ehe0"]
 [ext_resource type="Script" uid="uid://dsd8wvcos8qb7" path="res://Scripts/main_menu.gd" id="1_ce3w2"]
 [ext_resource type="PackedScene" uid="uid://d4jjufip5jb34" path="res://Scenes/ui_connection.tscn" id="2_1ehe0"]
 [ext_resource type="Script" uid="uid://brhayfdun58ks" path="res://Scripts/btn_start.gd" id="3_1ehe0"]
+[ext_resource type="Script" uid="uid://bcautrus3file" path="res://Scripts/btn_lame_cam.gd" id="5_n45e2"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_48xlc"]
 font_size = 46
@@ -92,3 +93,13 @@ offset_top = 510.0
 offset_right = 245.0
 offset_bottom = 541.0
 placeholder_text = "Ip here"
+
+[node name="btnLameCam" type="Button" parent="."]
+layout_mode = 0
+offset_left = 974.0
+offset_top = 105.0
+offset_right = 1044.0
+offset_bottom = 164.0
+toggle_mode = true
+text = "Lame-Cam"
+script = ExtResource("5_n45e2")

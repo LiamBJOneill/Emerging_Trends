@@ -2,7 +2,7 @@ extends Control
 
 var host : bool
 var colour : String
-var level : int
+@export var level : int
 
 func _ready() -> void:
 	pass

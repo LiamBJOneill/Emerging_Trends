@@ -12,4 +12,12 @@ func _button_pressed() -> void:
 		print(ip) # change befive final build, great for testin thow
 		Connect.start_client(ip)
 	#Insert switch case later for more levels
-	get_tree().change_scene_to_file("res://Scenes/debug_island.tscn")
+	var tempLv : int
+	tempLv = get_parent().get_child(3).get_selected_items()[0]
+	match (tempLv):
+		0:
+			get_tree().change_scene_to_file("res://Scenes/debug_island.tscn")
+		1:
+			get_tree().change_scene_to_file("res://Scenes/WillBeCastle")
+		_:
+			print("Error not a level.")
