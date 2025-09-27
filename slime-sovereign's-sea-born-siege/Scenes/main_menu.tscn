@@ -1,10 +1,11 @@
-[gd_scene load_steps=7 format=3 uid="uid://4i7rrjy5gk2p"]
+[gd_scene load_steps=8 format=3 uid="uid://4i7rrjy5gk2p"]
 
 [ext_resource type="Texture2D" uid="uid://b523hqixv7qg1" path="res://Textures/MainMenuBackground.png" id="1_1ehe0"]
 [ext_resource type="Script" uid="uid://dsd8wvcos8qb7" path="res://Scripts/main_menu.gd" id="1_ce3w2"]
 [ext_resource type="PackedScene" uid="uid://d4jjufip5jb34" path="res://Scenes/ui_connection.tscn" id="2_1ehe0"]
 [ext_resource type="Script" uid="uid://brhayfdun58ks" path="res://Scripts/btn_start.gd" id="3_1ehe0"]
 [ext_resource type="Script" uid="uid://bcautrus3file" path="res://Scripts/btn_lame_cam.gd" id="5_n45e2"]
+[ext_resource type="Script" uid="uid://doa64dgggbs21" path="res://Scripts/btn_colour_change.gd" id="5_opfnp"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_48xlc"]
 font_size = 46
@@ -85,6 +86,15 @@ offset_top = 25.0
 offset_right = 132.0
 offset_bottom = 144.0
 color = Color(1, 0.1254902, 0.16862746, 1)
+
+[node name="btn_colour_change" type="Button" parent="colour_control"]
+visibility_layer = 0
+layout_mode = 0
+offset_left = 6.0
+offset_top = 25.0
+offset_right = 132.0
+offset_bottom = 144.0
+script = ExtResource("5_opfnp")
 
 [node name="ipBox" type="LineEdit" parent="."]
 layout_mode = 0

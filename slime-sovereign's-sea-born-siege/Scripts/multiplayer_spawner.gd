@@ -12,6 +12,6 @@ func summon_player(id : int) -> void :
 		return
 	var player : PlayerWiz = netPlayer.instantiate()
 	var newName = str(id)
-	print(id)
 	player.name = newName
-	get_node(spawn_path).add_child(player)
+	player.playerColour = Settings.playerColourChoice
+	get_node(spawn_path).add_child.call_deferred(player)

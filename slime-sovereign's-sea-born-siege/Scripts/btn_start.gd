@@ -11,7 +11,8 @@ func _button_pressed() -> void:
 		ip = $"../ipBox".text
 		print(ip) # change befive final build, great for testin thow
 		Connect.start_client(ip)
-	#Insert switch case later for more levels
+	#Done for everyone
+	Settings.playerColourChoice = $"../colour_control/ColourPicker".color
 	var tempLv : int
 	tempLv = get_parent().get_child(3).get_selected_items()[0]
 	match (tempLv):
