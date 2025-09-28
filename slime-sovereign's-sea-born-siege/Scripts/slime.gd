@@ -34,7 +34,7 @@ func _physics_process(_delta : float) -> void:
 	# apply movement
 	move_and_slide()
 	
-func _process(float) -> void:
+func _process(_float) -> void:
 	if self.get_last_slide_collision()!= null:
 		if self.get_last_slide_collision().get_collider().get_class() == "RigidBody3D":
 			self.die()

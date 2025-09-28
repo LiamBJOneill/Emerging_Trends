@@ -3,7 +3,7 @@ extends SpringArm3D
 var camYaw : float
 var camPitch : float
 var localLameCam : bool = false
-const camPitchBounds : Dictionary = {"max" : PI * 13/16, "min" : -PI/4} # make dependant on zoom later
+const camPitchBounds : Dictionary = {"max" : PI * 13/16, "min" : -3 * PI/8} # make dependant on zoom later
 const camRotationMod : float = 100 # need to make dependant on screen size or something later
 
 
