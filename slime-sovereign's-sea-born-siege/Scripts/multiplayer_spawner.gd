@@ -1,10 +1,13 @@
 extends MultiplayerSpawner
 
 @export var netPlayer : PackedScene
+var colourId : int
 
 func _ready() -> void:
 	if (multiplayer.is_server()):
 		summon_player(1)
+	colourId = Settings.playerColourChoice.to_rgba32()
+	#(str(Settings.playerColourChoice.r) + str(Settings.playerColourChoice.g) + str(Settings.playerColourChoice.b)).to_int()
 	multiplayer.peer_connected.connect(summon_player)
 	
 func summon_player(id : int) -> void :

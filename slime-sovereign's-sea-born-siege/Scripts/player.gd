@@ -13,17 +13,23 @@ var inputRaw : Vector2
 var playerMove : Vector3
 var speedTarget : float
 var playerShoulderCam : Camera3D
-var playerColour : Color
+@export var playerColour : Color
+
+signal playerColourChange
 
 func _ready() -> void:
 	if(!is_multiplayer_authority()):
 		return
 	playerShoulderCam = $PlayerCamController/PlayerCam
+	playerColour = Settings.playerColourChoice
+	
+	playerColourChange.emit()
 	
 func _enter_tree() -> void:
 	set_multiplayer_authority(name.to_int())
 
 func _physics_process(_delta : float) -> void:
+
 	if(!is_multiplayer_authority()):
 		return
 	
@@ -34,6 +40,8 @@ func _physics_process(_delta : float) -> void:
 	
 	#Movement Block
 	if (Input.is_action_just_pressed("Jump") == true):
+		print(playerColour)
+		playerColourChange.emit()
 		velocity.y = jumpSpeed
 
 	if (Input.is_anything_pressed() == true):
