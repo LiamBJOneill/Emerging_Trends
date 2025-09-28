@@ -14,7 +14,7 @@ var jump := false
 var navNearest := false
 
 func getTarget():
-	targetPos = Vector3(0,10,0)
+	targetPos = Vector3(0,0,0)
 	
 func _ready() -> void:
 	getTarget()
@@ -33,14 +33,17 @@ func _physics_process(_delta : float) -> void:
 	velocity.y = move_toward(velocity.y, gravityCap, gravity)
 	# apply movement
 	move_and_slide()
+	look_at(targetPos, Vector3.UP, true)
 	
 func _process(_float) -> void:
 	if self.get_last_slide_collision()!= null:
 		if self.get_last_slide_collision().get_collider().get_class() == "RigidBody3D":
 			self.die()
+			#fix above atrocious implement
 func die():
 	var audio_player = AudioStreamPlayer.new()
 	get_parent().get_parent().add_child(audio_player) # Add the player to the scene tree
 	audio_player.stream = preload("res://Sound/FX/death.wav")
 	audio_player.play()
 	self.queue_free()
+#above bugs when barrellstuffing slimes idk why
