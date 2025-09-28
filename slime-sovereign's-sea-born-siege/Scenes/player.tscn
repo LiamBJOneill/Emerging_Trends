@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://bscd1kl3l6rus"]
+[gd_scene load_steps=11 format=3 uid="uid://bscd1kl3l6rus"]
 
 [ext_resource type="Script" uid="uid://cap77qcxl5wn4" path="res://Scripts/player.gd" id="1_3au0q"]
 [ext_resource type="Script" uid="uid://c357kr7h1jxha" path="res://Scripts/player_cam.gd" id="2_6t5aa"]
@@ -10,6 +10,8 @@
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1hpe8"]
 albedo_color = Color(1, 0.180392, 0.0666667, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fkybt"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_gnh0r"]
 properties/0/path = NodePath(".:position")
@@ -61,9 +63,14 @@ spawn_path = NodePath("..")
 [node name="ManFirstAttempt" parent="PlayerCamController/PlayerCam" instance=ExtResource("4_vgqql")]
 transform = Transform3D(-4.371139e-08, 0, 1, 2.980232e-08, 0.9999999, 0, -0.9999999, 2.980232e-08, -4.3711385e-08, 0, -0.97914976, 2.3841856e-07)
 
+[node name="Cylinder" parent="PlayerCamController/PlayerCam/ManFirstAttempt" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_fkybt")
+
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_gnh0r")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = SubResource("AudioStreamRandomizer_x3wgy")
 max_polyphony = 16
+
+[editable path="PlayerCamController/PlayerCam/ManFirstAttempt"]

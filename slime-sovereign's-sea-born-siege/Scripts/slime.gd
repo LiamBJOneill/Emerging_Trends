@@ -34,16 +34,19 @@ func _physics_process(_delta : float) -> void:
 	# apply movement
 	move_and_slide()
 	look_at(targetPos, Vector3.UP, true)
+	is_colliding()
 	
-func _process(_float) -> void:
-	if self.get_last_slide_collision()!= null:
-		if self.get_last_slide_collision().get_collider().get_class() == "RigidBody3D":
-			self.die()
-			#fix above atrocious implement
+func is_colliding() -> void:
+	for id in get_slide_collision_count():
+		var c = get_slide_collision(id)
+		if c.get_collider() is RigidBody3D:
+			die()
+#above bugs when barrellstuffing slimes idk why
+#nvm am genius
+
 func die():
 	var audio_player = AudioStreamPlayer.new()
 	get_parent().get_parent().add_child(audio_player) # Add the player to the scene tree
 	audio_player.stream = preload("res://Sound/FX/death.wav")
 	audio_player.play()
 	self.queue_free()
-#above bugs when barrellstuffing slimes idk why
