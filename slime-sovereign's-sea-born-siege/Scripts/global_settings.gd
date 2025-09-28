@@ -16,3 +16,4 @@ func getPlayerColour(id:int) -> Color:
 
 func colourMap() -> int:
 	return 0
+	
