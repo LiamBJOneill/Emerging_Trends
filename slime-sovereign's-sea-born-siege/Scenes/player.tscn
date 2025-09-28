@@ -25,6 +25,9 @@ properties/2/replication_mode = 1
 properties/3/path = NodePath("PlayerCamController/PlayerCam:rotation")
 properties/3/spawn = true
 properties/3/replication_mode = 1
+properties/4/path = NodePath(".:playerColour")
+properties/4/spawn = true
+properties/4/replication_mode = 1
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_x3wgy"]
 random_pitch = 1.6
@@ -69,5 +72,7 @@ replication_config = SubResource("SceneReplicationConfig_gnh0r")
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = SubResource("AudioStreamRandomizer_x3wgy")
 max_polyphony = 16
+
+[connection signal="playerColourChange" from="." to="PlayerCamController/PlayerCam/ManFirstAttempt" method="_on_player_player_colour_change"]
 
 [editable path="PlayerCamController/PlayerCam/ManFirstAttempt"]

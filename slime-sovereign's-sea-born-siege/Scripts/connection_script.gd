@@ -21,7 +21,9 @@ func start_client(ip : String) -> void:
 	peer = ENetMultiplayerPeer.new()
 	var error : Error
 	error = peer.create_client(ip, PORT)
+	peer.add_user_signal("myColour", [Settings.playerColourChoice])
 	if (error == 0):
 		multiplayer.multiplayer_peer = peer
+		
 	else:
 		print("Conction Error number "+ str(error)+ ": " + error_string(error))
