@@ -21,12 +21,17 @@ func _ready() -> void:
 	if(!is_multiplayer_authority()):
 		return
 	playerShoulderCam = $PlayerCamController/PlayerCam
-	playerColour = Settings.playerColourChoice
+	#playerColour = Settings.playerColourChoice
 	
-	playerColourChange.emit()
+	#playerColourChange.emit()
 	
 func _enter_tree() -> void:
-	set_multiplayer_authority(name.to_int())
+	var tempId = name.to_int()
+	set_multiplayer_authority(tempId)
+	if(!is_multiplayer_authority()):
+		return
+	playerColour = Color.from_rgba8(tempId%200, tempId%3, tempId%100)
+	#print((5234523453425%5) + 200)
 
 func _physics_process(_delta : float) -> void:
 
@@ -41,7 +46,8 @@ func _physics_process(_delta : float) -> void:
 	#Movement Block
 	if (Input.is_action_just_pressed("Jump") == true):
 		print(playerColour)
-		playerColourChange.emit()
+		print(name)
+		#playerColourChange.emit()
 		velocity.y = jumpSpeed
 
 	if (Input.is_anything_pressed() == true):

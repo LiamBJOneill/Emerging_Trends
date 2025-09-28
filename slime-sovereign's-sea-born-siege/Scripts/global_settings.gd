@@ -7,3 +7,12 @@ Color(0.596, 0.0, 1.0), Color(1.0, 1.0, 0.0),
 Color(1.0, 0.125, 0.961), Color(0.899, 0.565, 0.0)]
 var playerColourChoice : Color
 var sudoGuid : int = 11
+
+@rpc("any_peer")
+func getPlayerColour(id:int) -> Color:
+	if (id == multiplayer.get_remote_sender_id()):
+		pass
+	return playerColourChoice
+
+func colourMap() -> int:
+	return 0
