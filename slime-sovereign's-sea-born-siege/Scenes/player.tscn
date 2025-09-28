@@ -5,13 +5,12 @@
 [ext_resource type="Script" uid="uid://bjsnx66s5jumr" path="res://Scripts/spell_spawner.gd" id="3_vgqql"]
 [ext_resource type="PackedScene" uid="uid://bi3xiue68tr74" path="res://Scenes/man_first_attempt.tscn" id="4_vgqql"]
 [ext_resource type="AudioStream" uid="uid://cdyyspga0sd3l" path="res://Sound/FX/bubble_shoot.wav" id="5_fkybt"]
+[ext_resource type="Script" uid="uid://c5hsdr8f01rxx" path="res://Scenes/man_first_attempt.gd" id="5_x3wgy"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ntjra"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1hpe8"]
 albedo_color = Color(1, 0.180392, 0.0666667, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fkybt"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_gnh0r"]
 properties/0/path = NodePath(".:position")
@@ -62,9 +61,7 @@ spawn_path = NodePath("..")
 
 [node name="ManFirstAttempt" parent="PlayerCamController/PlayerCam" instance=ExtResource("4_vgqql")]
 transform = Transform3D(-4.371139e-08, 0, 1, 2.980232e-08, 0.9999999, 0, -0.9999999, 2.980232e-08, -4.3711385e-08, 0, -0.97914976, 2.3841856e-07)
-
-[node name="Cylinder" parent="PlayerCamController/PlayerCam/ManFirstAttempt" index="0"]
-surface_material_override/0 = SubResource("StandardMaterial3D_fkybt")
+script = ExtResource("5_x3wgy")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_gnh0r")

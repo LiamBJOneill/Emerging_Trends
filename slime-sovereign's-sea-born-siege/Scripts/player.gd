@@ -1,5 +1,4 @@
 class_name PlayerWiz extends CharacterBody3D
-@onready var man_first_attempt: Node3D = $PlayerCamController/PlayerCam/ManFirstAttempt
 
 # constants for player physics
 const gravity : float = 1
@@ -20,8 +19,6 @@ func _ready() -> void:
 	if(!is_multiplayer_authority()):
 		return
 	playerShoulderCam = $PlayerCamController/PlayerCam
-	for c in man_first_attempt.get_children():
-		c.mesh.surface_get_material(0).albedo_color = playerColour
 	
 func _enter_tree() -> void:
 	set_multiplayer_authority(name.to_int())
