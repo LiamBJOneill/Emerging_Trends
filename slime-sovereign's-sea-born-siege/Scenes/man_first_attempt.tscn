@@ -17,6 +17,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_uw2ii"]
+resource_local_to_scene = true
 resource_name = "ManFirstAttempt_Cylinder"
 _surfaces = [{
 "aabb": AABB(-0.3, -0.61436456, -0.46010152, 0.6, 1.3166938, 0.92020303),
@@ -50,6 +51,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_06s72"]
+resource_local_to_scene = true
 resource_name = "ManFirstAttempt_Icosphere"
 _surfaces = [{
 "aabb": AABB(-0.3804232, -0.40000007, -0.40000004, 0.7608464, 0.80000013, 0.8000001),
@@ -82,6 +84,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_jyv42"]
+resource_local_to_scene = true
 resource_name = "ManFirstAttempt_Cylinder_001"
 _surfaces = [{
 "aabb": AABB(-0.11999999, -0.21006069, -0.119999945, 0.24000001, 0.42012137, 0.24000002),
@@ -114,6 +117,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_btqtw"]
+resource_local_to_scene = true
 resource_name = "ManFirstAttempt_Cylinder_002"
 _surfaces = [{
 "aabb": AABB(-0.11999999, -0.21006069, -0.119999945, 0.24000001, 0.42012137, 0.24000002),
@@ -146,6 +150,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_4dsn2"]
+resource_local_to_scene = true
 resource_name = "ManFirstAttempt_Icosphere_001"
 _surfaces = [{
 "aabb": AABB(-0.35777, -0.4, -0.34025604, 0.71554, 0.8, 0.6805121),
@@ -178,6 +183,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_sqwih"]
+resource_local_to_scene = true
 resource_name = "ManFirstAttempt_Icosphere_002"
 _surfaces = [{
 "aabb": AABB(-0.35777, -0.4, -0.34025604, 0.71554, 0.8, 0.6805121),
@@ -210,6 +216,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_efdb3"]
+resource_local_to_scene = true
 resource_name = "ManFirstAttempt_Cylinder_003"
 _surfaces = [{
 "aabb": AABB(-0.11999999, -0.21006069, -0.119999945, 0.24000001, 0.42012137, 0.24000002),
@@ -242,6 +249,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_6mgt7"]
+resource_local_to_scene = true
 resource_name = "ManFirstAttempt_Cylinder_004"
 _surfaces = [{
 "aabb": AABB(-0.11999999, -0.21006069, -0.119999945, 0.24000001, 0.42012137, 0.24000002),
@@ -274,6 +282,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_3qudv"]
+resource_local_to_scene = true
 resource_name = "ManFirstAttempt_Cylinder_006"
 _surfaces = [{
 "aabb": AABB(-0.3, -0.5, -0.3, 0.6, 1, 0.6),
@@ -306,6 +315,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_08vmb"]
+resource_local_to_scene = true
 resource_name = "ManFirstAttempt_Cylinder_007"
 _surfaces = [{
 "aabb": AABB(-0.3, -0.5, -0.3, 0.6, 1, 0.6),
@@ -338,6 +348,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_x2xmm"]
+resource_local_to_scene = true
 resource_name = "ManFirstAttempt_Cylinder_008"
 _surfaces = [{
 "aabb": AABB(-0.3, -0.5, -0.3, 0.6, 1, 0.6),
@@ -370,6 +381,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_sr50j"]
+resource_local_to_scene = true
 resource_name = "ManFirstAttempt_Cylinder_009"
 _surfaces = [{
 "aabb": AABB(-0.3, -0.5, -0.3, 0.6, 1, 0.6),
