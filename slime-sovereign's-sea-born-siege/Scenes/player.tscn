@@ -1,11 +1,10 @@
-[gd_scene load_steps=11 format=3 uid="uid://bscd1kl3l6rus"]
+[gd_scene load_steps=10 format=3 uid="uid://bscd1kl3l6rus"]
 
 [ext_resource type="Script" uid="uid://cap77qcxl5wn4" path="res://Scripts/player.gd" id="1_3au0q"]
 [ext_resource type="Script" uid="uid://c357kr7h1jxha" path="res://Scripts/player_cam.gd" id="2_6t5aa"]
 [ext_resource type="Script" uid="uid://bjsnx66s5jumr" path="res://Scripts/spell_spawner.gd" id="3_vgqql"]
 [ext_resource type="PackedScene" uid="uid://bi3xiue68tr74" path="res://Scenes/man_first_attempt.tscn" id="4_vgqql"]
 [ext_resource type="AudioStream" uid="uid://cdyyspga0sd3l" path="res://Sound/FX/bubble_shoot.wav" id="5_fkybt"]
-[ext_resource type="Script" uid="uid://c5hsdr8f01rxx" path="res://Scenes/man_first_attempt.gd" id="5_x3wgy"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ntjra"]
 
@@ -25,9 +24,6 @@ properties/2/replication_mode = 1
 properties/3/path = NodePath("PlayerCamController/PlayerCam:rotation")
 properties/3/spawn = true
 properties/3/replication_mode = 1
-properties/4/path = NodePath("PlayerCamController/PlayerCam/ManFirstAttempt:playerColour")
-properties/4/spawn = true
-properties/4/replication_mode = 1
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_x3wgy"]
 random_pitch = 1.6
@@ -64,7 +60,6 @@ spawn_path = NodePath("..")
 
 [node name="ManFirstAttempt" parent="PlayerCamController/PlayerCam" instance=ExtResource("4_vgqql")]
 transform = Transform3D(-4.371139e-08, 0, 1, 2.980232e-08, 0.9999999, 0, -0.9999999, 2.980232e-08, -4.3711385e-08, 0, -0.97914976, 2.3841856e-07)
-script = ExtResource("5_x3wgy")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_gnh0r")

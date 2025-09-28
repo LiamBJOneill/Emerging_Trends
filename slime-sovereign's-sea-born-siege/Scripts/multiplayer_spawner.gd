@@ -1,5 +1,4 @@
 extends MultiplayerSpawner
-
 @export var netPlayer : PackedScene
 
 func _ready() -> void:
@@ -13,5 +12,6 @@ func summon_player(id : int) -> void :
 	var player : PlayerWiz = netPlayer.instantiate()
 	var newName = str(id)
 	player.name = newName
-	player.playerColour = Settings.playerColourChoice
+	for c in player.get_node("PlayerCamController/PlayerCam/ManFirstAttempt").get_children():
+		c.mesh.surface_get_material(0).albedo_color = Settings.playerColourChoice
 	get_node(spawn_path).add_child.call_deferred(player)
