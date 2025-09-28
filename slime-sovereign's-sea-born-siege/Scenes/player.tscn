@@ -38,7 +38,7 @@ script = ExtResource("1_3au0q")
 shape = SubResource("CapsuleShape3D_ntjra")
 
 [node name="PlayerCamController" type="SpringArm3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 2, 0)
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1.57915, 0)
 spring_length = 0.0
 script = ExtResource("2_6t5aa")
 
@@ -58,12 +58,11 @@ material = SubResource("StandardMaterial3D_1hpe8")
 _spawnable_scenes = PackedStringArray("uid://dxd8mjkgfcjf5")
 spawn_path = NodePath("..")
 
+[node name="ManFirstAttempt" parent="PlayerCamController/PlayerCam" instance=ExtResource("4_vgqql")]
+transform = Transform3D(-4.371139e-08, 0, 1, 2.980232e-08, 0.9999999, 0, -0.9999999, 2.980232e-08, -4.3711385e-08, 0, -0.97914976, 2.3841856e-07)
+
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_gnh0r")
-
-[node name="ManFirstAttempt" parent="." instance=ExtResource("4_vgqql")]
-transform = Transform3D(-4.371139e-08, 0, 1, 2.9802322e-08, 0.99999994, 0, -0.99999994, 2.9802322e-08, -4.371139e-08, 0, 0.60000014, 2.3841858e-07)
-visible = false
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = SubResource("AudioStreamRandomizer_x3wgy")

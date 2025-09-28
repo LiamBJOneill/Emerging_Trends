@@ -24,6 +24,8 @@ func rotateCam(event : InputEventMouseMotion) -> void:
 		$PlayerCam.rotation.z = 0
 
 func zoomCam(event : InputEventMouseButton) -> void:
+	return
+	#zoom cancelled
 	if (event.button_index == MOUSE_BUTTON_WHEEL_UP):
 		spring_length -= 1
 	elif (event.button_index == MOUSE_BUTTON_WHEEL_DOWN):
