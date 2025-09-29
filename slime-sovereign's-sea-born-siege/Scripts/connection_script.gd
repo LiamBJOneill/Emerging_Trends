@@ -9,7 +9,7 @@ func start_server() -> void:
 	var upnp = UPNP.new()
 	upnp.discover()
 	if (upnp.get_gateway() && upnp.get_gateway().is_valid_gateway()):
-		upnp.add_port_mapping(PORT, PORT, "", "UDP",36676)
+		upnp.add_port_mapping(PORT, PORT, "", "UDP",86400)
 	print(upnp.query_external_address())
 	#end of Port foreward in godot
 	
