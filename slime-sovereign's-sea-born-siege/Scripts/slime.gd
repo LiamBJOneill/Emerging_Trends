@@ -7,7 +7,7 @@ const speedCap : float = 0.8
 const acceleration : float = .1
 const jumpSpeed : float = 10
 
-@export var active := true
+@export var active := false
 var targetPos : Vector3
 var color : Color
 var jump := false
@@ -17,9 +17,12 @@ func getTarget():
 	targetPos = Vector3(0,-20,0)	
 
 func _ready() -> void:
+	self.active = true
+	#find point to path to
 	getTarget()
-	var player_id_from_color = $"../..".allPlayerColours.keys().pick_random()
-	print(player_id_from_color)
+	#apply random color based on players connected
+	var color_key = $"../..".allPlayerColours.keys().pick_random()
+	self.get_node("Body/Guy").mesh.surface_get_material(0).albedo_color = $"../..".allPlayerColours[color_key]
 
 func _physics_process(_delta : float) -> void:
 	#Movement Block
@@ -35,6 +38,8 @@ func _physics_process(_delta : float) -> void:
 	velocity.y = move_toward(velocity.y, gravityCap, gravity)
 	# apply movement
 	move_and_slide()
+	self.active = true
+	
 	look_at(targetPos, Vector3.UP, true)
 	is_colliding()
 	
