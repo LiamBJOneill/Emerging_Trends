@@ -8,7 +8,10 @@
 [node name="Slime" type="Node3D"]
 
 [node name="slimeguy" type="CharacterBody3D" parent="."]
-wall_min_slide_angle = 0.43633232
+collision_layer = 3
+collision_mask = 3
+axis_lock_angular_z = true
+floor_max_angle = 1.3089969
 script = ExtResource("1_swwnm")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="slimeguy"]
