@@ -17,6 +17,20 @@ var playerShoulderCam : Camera3D
 
 signal playerColourChange
 
+func updateMyColour() -> void:
+	playerColour = $"../../".allPlayerColours[str(name)]
+
+@rpc("any_peer", "call_local")
+func setPlayerColour(newColour:Color) -> void:
+	
+	$"../../".allPlayerColours[str(multiplayer.get_remote_sender_id())] = newColour
+	#if (name.to_int() == multiplayer.get_unique_id()):
+		#$"../../".allPlayerColours[str(name)] = Settings.playerColours[Settings.playerColourChoice]
+		#playerColour = $"../../".allPlayerColours[str(name)]
+		#get_child(1).get_child(0).get_child(1).setColour($"../../".allPlayerColours[str(name)])
+	#playerColourChange.emit()
+	#playerColour = Settings.playerColourChoice
+
 func _ready() -> void:
 	if(!is_multiplayer_authority()):
 		return
@@ -30,37 +44,39 @@ func _enter_tree() -> void:
 	set_multiplayer_authority(tempId)
 	if(!is_multiplayer_authority()):
 		return
-	playerColour = Color.from_rgba8(tempId%200, tempId%3, tempId%100)
+	#playerColour = Color.from_rgba8(tempId%200, tempId%3, tempId%100)
 	#print((5234523453425%5) + 200)
 
 func _physics_process(_delta : float) -> void:
 
-	if(!is_multiplayer_authority()):
-		return
-	
-	#Spell Block
-	if (Input.is_action_just_pressed("Cast") == true):
-		$AudioStreamPlayer.play()
-		$PlayerCamController.get_child(0).get_child(0).castSpell.rpc(-playerShoulderCam.global_rotation.y, playerShoulderCam.rotation.x)
-	
-	#Movement Block
-	if (Input.is_action_just_pressed("Jump") == true):
-		print(playerColour)
-		print(name)
-		#playerColourChange.emit()
-		velocity.y = jumpSpeed
+	if(is_multiplayer_authority()):
+		#Spell Block
+		if (Input.is_action_just_pressed("Cast") == true):
+			$AudioStreamPlayer.play()
+			$PlayerCamController.get_child(0).get_child(0).castSpell.rpc(-playerShoulderCam.global_rotation.y, playerShoulderCam.rotation.x)
+		
+		#Movement Block
+		if (Input.is_action_just_pressed("Jump") == true):
+			rpc("setPlayerColour", Settings.playerColours[Settings.playerColourChoice])
+			print(playerColour)
+			print($"../../".allPlayerColours)
+			updateMyColour()
+			print(playerColour)
+			print(name)
+			#playerColourChange.emit()
+			velocity.y = jumpSpeed
 
-	if (Input.is_anything_pressed() == true):
-		inputRaw = Input.get_vector("Left", "Right", "Forward", "Backward").rotated(-playerShoulderCam.global_rotation.y)
-		playerMove = (transform.basis * Vector3(inputRaw.x, 0, inputRaw.y)).normalized()
-		speedTarget = speedCap * (1 + Input.get_action_strength("Sprint") * sprintPercentMod)
-		velocity.x = move_toward(velocity.x, playerMove.x * speedTarget, acceleration)
-		velocity.z = move_toward(velocity.z, playerMove.z * speedTarget, acceleration)
-	else:
-		velocity.x = move_toward(velocity.x, 0, friction)
-		velocity.z = move_toward(velocity.z, 0, friction)
+		if (Input.is_anything_pressed() == true):
+			inputRaw = Input.get_vector("Left", "Right", "Forward", "Backward").rotated(-playerShoulderCam.global_rotation.y)
+			playerMove = (transform.basis * Vector3(inputRaw.x, 0, inputRaw.y)).normalized()
+			speedTarget = speedCap * (1 + Input.get_action_strength("Sprint") * sprintPercentMod)
+			velocity.x = move_toward(velocity.x, playerMove.x * speedTarget, acceleration)
+			velocity.z = move_toward(velocity.z, playerMove.z * speedTarget, acceleration)
+		else:
+			velocity.x = move_toward(velocity.x, 0, friction)
+			velocity.z = move_toward(velocity.z, 0, friction)
 
-	# apply gravity & perform net movement
-	# print(get_gravity()) built in gravity value look into later
-	velocity.y = move_toward(velocity.y, gravityCap, gravity)
-	move_and_slide()
+		# apply gravity & perform net movement
+		# print(get_gravity()) built in gravity value look into later
+		velocity.y = move_toward(velocity.y, gravityCap, gravity)
+		move_and_slide()

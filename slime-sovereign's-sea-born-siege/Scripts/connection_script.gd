@@ -19,9 +19,10 @@ func start_server() -> void:
 
 func start_client(ip : String) -> void:
 	peer = ENetMultiplayerPeer.new()
+	#peer.create_mesh(22)
 	var error : Error
 	error = peer.create_client(ip, PORT)
-	peer.add_user_signal("myColour", [Settings.playerColourChoice])
+	#peer.add_user_signal("myColour", [Settings.playerColourChoice])
 	if (error == 0):
 		multiplayer.multiplayer_peer = peer
 		
