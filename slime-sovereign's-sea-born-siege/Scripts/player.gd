@@ -15,8 +15,6 @@ var speedTarget : float
 var playerShoulderCam : Camera3D
 @export var playerColour : Color
 
-signal playerColourChange
-
 func restartTimer(_id:int) -> void:
 	$ColourFixer.start()
 
