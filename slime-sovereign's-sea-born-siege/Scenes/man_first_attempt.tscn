@@ -1,6 +1,7 @@
 [gd_scene load_steps=37 format=4 uid="uid://bi3xiue68tr74"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yi3nd"]
+resource_local_to_scene = true
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_45sna"]
 _surfaces = [{
@@ -36,6 +37,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_45sna")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jrd6f"]
+resource_local_to_scene = true
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_3pk3o"]
 _surfaces = [{
@@ -69,6 +71,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_3pk3o")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4vylu"]
+resource_local_to_scene = true
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_g6dm3"]
 _surfaces = [{
@@ -102,6 +105,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_g6dm3")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i0ycw"]
+resource_local_to_scene = true
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_xnmpv"]
 _surfaces = [{
@@ -135,6 +139,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_xnmpv")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_itxo8"]
+resource_local_to_scene = true
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_o06cj"]
 _surfaces = [{
@@ -201,6 +206,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_rgjy8")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x4yon"]
+resource_local_to_scene = true
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_sotvc"]
 _surfaces = [{
@@ -234,6 +240,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_sotvc")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uqo34"]
+resource_local_to_scene = true
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_s0r6j"]
 _surfaces = [{
@@ -267,6 +274,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_s0r6j")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qgewe"]
+resource_local_to_scene = true
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_sccrq"]
 _surfaces = [{
@@ -300,6 +308,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_sccrq")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2phrs"]
+resource_local_to_scene = true
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_0pki3"]
 _surfaces = [{
@@ -333,6 +342,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_0pki3")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4tuqu"]
+resource_local_to_scene = true
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_7mp86"]
 _surfaces = [{
@@ -366,6 +376,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_7mp86")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lwjdb"]
+resource_local_to_scene = true
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_ed6xn"]
 _surfaces = [{
