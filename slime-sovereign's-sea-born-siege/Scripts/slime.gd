@@ -3,7 +3,7 @@ class_name Slime extends CharacterBody3D
 const gravity : float = 1
 const gravityCap : float = -30
 const friction : float = .3
-const speedCap : float = 0.41
+const speedCap : float = 0.8
 const acceleration : float = .1
 const jumpSpeed : float = 10
 
@@ -14,8 +14,8 @@ var jump := false
 var navNearest := false
 
 func getTarget():
-	targetPos = Vector3(0,0,0)
-	
+	targetPos = Vector3(0,-20,0)	
+
 func _ready() -> void:
 	getTarget()
 
@@ -48,5 +48,6 @@ func die():
 	var audio_player = AudioStreamPlayer.new()
 	get_parent().get_parent().add_child(audio_player) # Add the player to the scene tree
 	audio_player.stream = preload("res://Sound/FX/death.wav")
+	audio_player.volume_db = -18.0
 	audio_player.play()
 	self.queue_free()

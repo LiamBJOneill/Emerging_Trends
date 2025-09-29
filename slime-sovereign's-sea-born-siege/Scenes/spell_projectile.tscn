@@ -5,9 +5,11 @@
 [sub_resource type="SphereShape3D" id="SphereShape3D_sbcti"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ewxyn"]
+resource_local_to_scene = true
 albedo_color = Color(0.87451, 0.686275, 0.141176, 1)
 
 [sub_resource type="SphereMesh" id="SphereMesh_sbcti"]
+resource_local_to_scene = true
 material = SubResource("StandardMaterial3D_ewxyn")
 
 [node name="SpellProjectile" type="RigidBody3D"]

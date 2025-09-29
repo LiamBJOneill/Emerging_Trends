@@ -24,3 +24,4 @@ func addPlayerColour(id:int, colour:Color) -> void:
 
 func colourMap() -> int:
 	return 0
+	
