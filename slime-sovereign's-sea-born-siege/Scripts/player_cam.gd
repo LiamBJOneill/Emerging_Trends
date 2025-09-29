@@ -6,7 +6,6 @@ var localLameCam : bool = false
 const camPitchBounds : Dictionary = {"max" : PI * 13/16, "min" : -3 * PI/8} # make dependant on zoom later
 const camRotationMod : float = 100 # need to make dependant on screen size or something later
 
-
 func _ready() -> void:
 	localLameCam = Settings.lameCam
 
@@ -25,11 +24,6 @@ func rotateCam(event : InputEventMouseMotion) -> void:
 
 func zoomCam(_event : InputEventMouseButton) -> void:
 	return
-	#zoom cancelled
-	#if (event.button_index == MOUSE_BUTTON_WHEEL_UP):
-		#spring_length -= 1
-	#elif (event.button_index == MOUSE_BUTTON_WHEEL_DOWN):
-		#spring_length += 1
 
 func _input(event : InputEvent) -> void:
 	if(!is_multiplayer_authority()):
