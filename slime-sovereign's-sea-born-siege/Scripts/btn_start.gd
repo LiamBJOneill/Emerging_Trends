@@ -13,7 +13,6 @@ func _button_pressed() -> void:
 		ip = $"../ipBox".text
 		print(ip) # change befive final build, great for testin thow
 		Connect.start_client(ip)
-		#rpc_id(1 ,"Settings.addPlayerColour", [multiplayer.get_unique_id(), $"../colour_control/ColourPicker".color])
 	#Done for everyone
 	var tempLv : int
 	tempLv = get_parent().get_child(3).get_selected_items()[0]

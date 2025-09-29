@@ -9,7 +9,6 @@ func _ready() -> void:
 	Settings.sudoGuid += 1
 	spawnerId = Settings.sudoGuid
 
-#@rpc("any_peer", "call_local")
 func _on_slime_timer_timeout() -> void:
 	var newSlime = preLoadSlime.instantiate()
 	nameCount += 1

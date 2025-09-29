@@ -9,19 +9,11 @@ Color(1.0, 0.125, 0.961), Color(0.899, 0.565, 0.0)]
 var allPlayerColours : Dictionary
 var sudoGuid : int = 11
 
-#func _ready() -> void:
-	#multiplayer.peer_connected.connect(addPlayerColour)
-
 @rpc("any_peer")
 func getPlayerColour(id:int) -> Color:
 	if (id == multiplayer.get_remote_sender_id()):
 		pass
 	return playerColourChoice
 
-#@rpc("any_peer", "call_local")
 func addPlayerColour(id:int, colour:Color) -> void:
 	allPlayerColours[str(id)] = colour
-
-func colourMap() -> int:
-	return 0
-	
