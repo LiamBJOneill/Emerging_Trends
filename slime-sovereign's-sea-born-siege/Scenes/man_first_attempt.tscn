@@ -1,6 +1,7 @@
 [gd_scene load_steps=37 format=4 uid="uid://bi3xiue68tr74"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yi3nd"]
+resource_local_to_scene = true
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_45sna"]
 _surfaces = [{
@@ -17,6 +18,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_uw2ii"]
+resource_local_to_scene = true
 resource_name = "ManFirstAttempt_Cylinder"
 _surfaces = [{
 "aabb": AABB(-0.3, -0.61436456, -0.46010152, 0.6, 1.3166938, 0.92020303),
@@ -35,6 +37,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_45sna")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jrd6f"]
+resource_local_to_scene = true
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_3pk3o"]
 _surfaces = [{
@@ -50,6 +53,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_06s72"]
+resource_local_to_scene = true
 resource_name = "ManFirstAttempt_Icosphere"
 _surfaces = [{
 "aabb": AABB(-0.3804232, -0.40000007, -0.40000004, 0.7608464, 0.80000013, 0.8000001),
@@ -67,6 +71,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_3pk3o")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4vylu"]
+resource_local_to_scene = true
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_g6dm3"]
 _surfaces = [{
@@ -82,6 +87,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_jyv42"]
+resource_local_to_scene = true
 resource_name = "ManFirstAttempt_Cylinder_001"
 _surfaces = [{
 "aabb": AABB(-0.11999999, -0.21006069, -0.119999945, 0.24000001, 0.42012137, 0.24000002),
@@ -99,6 +105,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_g6dm3")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i0ycw"]
+resource_local_to_scene = true
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_xnmpv"]
 _surfaces = [{
@@ -114,6 +121,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_btqtw"]
+resource_local_to_scene = true
 resource_name = "ManFirstAttempt_Cylinder_002"
 _surfaces = [{
 "aabb": AABB(-0.11999999, -0.21006069, -0.119999945, 0.24000001, 0.42012137, 0.24000002),
@@ -131,6 +139,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_xnmpv")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_itxo8"]
+resource_local_to_scene = true
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_o06cj"]
 _surfaces = [{
@@ -146,6 +155,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_4dsn2"]
+resource_local_to_scene = true
 resource_name = "ManFirstAttempt_Icosphere_001"
 _surfaces = [{
 "aabb": AABB(-0.35777, -0.4, -0.34025604, 0.71554, 0.8, 0.6805121),
@@ -163,6 +173,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_o06cj")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3xtl1"]
+resource_local_to_scene = true
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_rgjy8"]
 _surfaces = [{
@@ -178,6 +189,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_sqwih"]
+resource_local_to_scene = true
 resource_name = "ManFirstAttempt_Icosphere_002"
 _surfaces = [{
 "aabb": AABB(-0.35777, -0.4, -0.34025604, 0.71554, 0.8, 0.6805121),
@@ -195,6 +207,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_rgjy8")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x4yon"]
+resource_local_to_scene = true
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_sotvc"]
 _surfaces = [{
@@ -210,6 +223,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_efdb3"]
+resource_local_to_scene = true
 resource_name = "ManFirstAttempt_Cylinder_003"
 _surfaces = [{
 "aabb": AABB(-0.11999999, -0.21006069, -0.119999945, 0.24000001, 0.42012137, 0.24000002),
@@ -227,6 +241,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_sotvc")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uqo34"]
+resource_local_to_scene = true
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_s0r6j"]
 _surfaces = [{
@@ -242,6 +257,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_6mgt7"]
+resource_local_to_scene = true
 resource_name = "ManFirstAttempt_Cylinder_004"
 _surfaces = [{
 "aabb": AABB(-0.11999999, -0.21006069, -0.119999945, 0.24000001, 0.42012137, 0.24000002),
@@ -259,6 +275,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_s0r6j")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qgewe"]
+resource_local_to_scene = true
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_sccrq"]
 _surfaces = [{
@@ -274,6 +291,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_3qudv"]
+resource_local_to_scene = true
 resource_name = "ManFirstAttempt_Cylinder_006"
 _surfaces = [{
 "aabb": AABB(-0.3, -0.5, -0.3, 0.6, 1, 0.6),
@@ -291,6 +309,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_sccrq")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2phrs"]
+resource_local_to_scene = true
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_0pki3"]
 _surfaces = [{
@@ -306,6 +325,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_08vmb"]
+resource_local_to_scene = true
 resource_name = "ManFirstAttempt_Cylinder_007"
 _surfaces = [{
 "aabb": AABB(-0.3, -0.5, -0.3, 0.6, 1, 0.6),
@@ -323,6 +343,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_0pki3")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4tuqu"]
+resource_local_to_scene = true
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_7mp86"]
 _surfaces = [{
@@ -338,6 +359,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_x2xmm"]
+resource_local_to_scene = true
 resource_name = "ManFirstAttempt_Cylinder_008"
 _surfaces = [{
 "aabb": AABB(-0.3, -0.5, -0.3, 0.6, 1, 0.6),
@@ -355,6 +377,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_7mp86")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lwjdb"]
+resource_local_to_scene = true
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_ed6xn"]
 _surfaces = [{
@@ -370,6 +393,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_sr50j"]
+resource_local_to_scene = true
 resource_name = "ManFirstAttempt_Cylinder_009"
 _surfaces = [{
 "aabb": AABB(-0.3, -0.5, -0.3, 0.6, 1, 0.6),

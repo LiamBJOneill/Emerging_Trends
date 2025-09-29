@@ -21,4 +21,5 @@ func summon_player(id : int) -> void :
 		player.playerColour = $"../".allPlayerColours[str(id)] #Color.from_rgba8(id%200, id%3, id%100)
 		#print(id)
 		print($"../".allPlayerColours)
+		#player.updateMyColour()
 		get_node(spawn_path).add_child.call_deferred(player)
