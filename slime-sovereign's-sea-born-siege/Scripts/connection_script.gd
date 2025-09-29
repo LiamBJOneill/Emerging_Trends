@@ -14,7 +14,9 @@ func start_server() -> void:
 	#end of Port foreward in godot
 	
 	peer = ENetMultiplayerPeer.new()
-	peer.create_server(PORT)
+	var error : Error
+	error = peer.create_server(PORT)
+	print(error)
 	multiplayer.multiplayer_peer = peer
 
 func start_client(ip : String) -> void:
@@ -22,6 +24,7 @@ func start_client(ip : String) -> void:
 	#peer.create_mesh(22)
 	var error : Error
 	error = peer.create_client(ip, PORT)
+	print(error)
 	#peer.add_user_signal("myColour", [Settings.playerColourChoice])
 	if (error == 0):
 		multiplayer.multiplayer_peer = peer

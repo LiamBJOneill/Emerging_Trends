@@ -92,6 +92,8 @@ func _physics_process(_delta : float) -> void:
 func _on_colour_fixer_timeout() -> void:
 	if(!is_multiplayer_authority()):
 		#updateMyColour()
-		print(str(multiplayer.get_unique_id()) + " has SUCCESSFULLY updated colours")
+		pass
+		#print(str(multiplayer.get_unique_id()) + " has SUCCESSFULLY updated colours")
 	else:
-		print(str(multiplayer.get_unique_id()) + " has FAILED to update colours")
+		pass
+		#print(str(multiplayer.get_unique_id()) + " has FAILED to update colours")
