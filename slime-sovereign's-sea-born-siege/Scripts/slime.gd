@@ -9,7 +9,7 @@ const jumpSpeed : float = 10
 
 @export var active := true
 var targetPos : Vector3
-
+var color : Color
 var jump := false
 var navNearest := false
 
@@ -18,6 +18,8 @@ func getTarget():
 
 func _ready() -> void:
 	getTarget()
+	var player_id_from_color = $"../..".allPlayerColours.keys().pick_random()
+	print(player_id_from_color)
 
 func _physics_process(_delta : float) -> void:
 	#Movement Block
