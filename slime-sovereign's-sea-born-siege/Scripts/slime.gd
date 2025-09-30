@@ -9,7 +9,7 @@ const jumpSpeed : float = 10
 
 @export var active := false
 var targetPos : Vector3
-var color : Color
+@export var slimeColour : Color
 var jump := false
 var navNearest := false
 
@@ -20,11 +20,28 @@ func _ready() -> void:
 	self.active = true
 	#find point to path to
 	getTarget()
-	#apply random color based on players connected
-	var color_key = $"../..".allPlayerColours.keys().pick_random()
-	self.get_node("Body/Guy").mesh.surface_get_material(0).albedo_color = $"../..".allPlayerColours[color_key]
+	#set slime color
+	var rand_color_key = $"../../".allPlayerColours.keys().pick_random()
+	print($"../../".allPlayerColours, multiplayer.get_unique_id())
+	rpc("setSlimeColour", $"../../".allPlayerColours[rand_color_key])
+	
+
+@rpc("any_peer", "call_local")
+func setSlimeColour(newColour:Color) -> void:
+	print(newColour, str(name))
+	$"../../".allSlimeColours[str(name)] = newColour
+	slimeColour = $"../../".allSlimeColours[str(name)]
+
+func setColour() -> void:
+	$Body/Guy.mesh.surface_get_material(0).albedo_color = slimeColour
+
+func updateMyColour() -> void:
+	setColour()
 
 func _physics_process(_delta : float) -> void:
+	#update slime color
+	updateMyColour()
+	
 	#Movement Block
 	if (active==true && self.global_position != targetPos):
 		velocity.x = move_toward(velocity.x, (targetPos.x - self.global_position.x)*speedCap, acceleration)

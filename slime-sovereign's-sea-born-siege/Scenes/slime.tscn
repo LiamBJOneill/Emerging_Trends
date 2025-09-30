@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=4 uid="uid://1odava1vie1v"]
+[gd_scene load_steps=16 format=4 uid="uid://1odava1vie1v"]
 
 [ext_resource type="Script" uid="uid://b8bq1yr6mv21w" path="res://Scripts/slime.gd" id="1_swwnm"]
 
@@ -168,6 +168,17 @@ shadow_mesh = SubResource("ArrayMesh_fysr0")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_paq7w"]
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_jokqx"]
+properties/0/path = NodePath("slimeguy:slimeColour")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:position")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:rotation")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+
 [node name="Slime" type="Node3D"]
 
 [node name="slimeguy" type="CharacterBody3D" parent="."]
@@ -201,3 +212,6 @@ skeleton = NodePath("")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="slimeguy"]
 transform = Transform3D(2.8, 0, 0, 0, 2.8, 0, 0, 0, 2.8, 0, 0, 0)
 shape = SubResource("SphereShape3D_paq7w")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_jokqx")

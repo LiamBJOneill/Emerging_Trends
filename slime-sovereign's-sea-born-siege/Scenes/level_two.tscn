@@ -1,11 +1,10 @@
-[gd_scene load_steps=24 format=4 uid="uid://dctoj4ywc8b6"]
+[gd_scene load_steps=23 format=4 uid="uid://dctoj4ywc8b6"]
 
 [ext_resource type="Script" uid="uid://b1mldb7bqe4d8" path="res://level_two.gd" id="1_hwt33"]
 [ext_resource type="PackedScene" uid="uid://xyqeo2yx33o8" path="res://hillandwaterplane.glb" id="2_8jpcs"]
 [ext_resource type="Script" uid="uid://c3i21loyxg5g7" path="res://Scripts/multiplayer_spawner.gd" id="3_7ycwu"]
 [ext_resource type="PackedScene" uid="uid://bscd1kl3l6rus" path="res://Scenes/player.tscn" id="4_ye0dk"]
 [ext_resource type="PackedScene" uid="uid://cbu6i3p1u8png" path="res://castle.blend" id="5_8jpcs"]
-[ext_resource type="PackedScene" uid="uid://1odava1vie1v" path="res://Scenes/slime.tscn" id="7_t1jg6"]
 [ext_resource type="PackedScene" uid="uid://bqcyae8ucrwgl" path="res://Scenes/slime_spawner_container.tscn" id="7_ye0dk"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_t1jg6"]
@@ -51,6 +50,9 @@ data = PackedVector3Array(-47.143497, 0, 50, -50, 0, 44.7356, -47.143497, 0, 44.
 properties/0/path = NodePath(".:allPlayerColours")
 properties/0/spawn = true
 properties/0/replication_mode = 1
+properties/1/path = NodePath(".:allSlimeColours")
+properties/1/spawn = true
+properties/1/replication_mode = 1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ye0dk"]
 vertex_color_use_as_albedo = true
@@ -191,9 +193,6 @@ material = SubResource("StandardMaterial3D_t1jg6")
 stream = SubResource("AudioStreamWAV_ye0dk")
 volume_db = -5.0
 autoplay = true
-
-[node name="Slime" parent="." instance=ExtResource("7_t1jg6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.8312, -25.556389, 11.076326)
 
 [editable path="castle"]
 [editable path="hillandwaterplane"]

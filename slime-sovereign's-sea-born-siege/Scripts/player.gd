@@ -18,6 +18,7 @@ var playerShoulderCam : Camera3D
 func restartTimer(_id:int) -> void:
 	$ColourFixer.start()
 
+
 func updateMyColour() -> void:
 	get_child(1).get_child(0).get_child(1).rpc("setColour", playerColour)
 
@@ -42,7 +43,7 @@ func _enter_tree() -> void:
 		return
 
 func _physics_process(_delta : float) -> void:
-	get_child(1).get_child(0).get_child(1).setColour(playerColour)
+	updateMyColour()
 	if(is_multiplayer_authority()):
 		#Spell Block
 		if (Input.is_action_just_pressed("Cast") == true):
