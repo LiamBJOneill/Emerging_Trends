@@ -31,6 +31,7 @@ func setSlimeColour(newColour:Color) -> void:
 	print(newColour, str(name))
 	$"../../".allSlimeColours[str(name)] = newColour
 	slimeColour = $"../../".allSlimeColours[str(name)]
+	$Body/Guy.mesh.surface_get_material(0).albedo_color = slimeColour
 
 func setColour() -> void:
 	$Body/Guy.mesh.surface_get_material(0).albedo_color = slimeColour
