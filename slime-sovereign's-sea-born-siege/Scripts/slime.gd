@@ -30,18 +30,11 @@ func _ready() -> void:
 func setSlimeColour(newColour:Color) -> void:
 	print(newColour, str(name))
 	$"../../".allSlimeColours[str(name)] = newColour
-	slimeColour = $"../../".allSlimeColours[str(name)]
+	#slimeColour = $"../../".allSlimeColours[str(name)]
 	$Body/Guy.mesh.surface_get_material(0).albedo_color = slimeColour
-
-func setColour() -> void:
-	$Body/Guy.mesh.surface_get_material(0).albedo_color = slimeColour
-
-func updateMyColour() -> void:
-	setColour()
 
 func _physics_process(_delta : float) -> void:
 	#update slime color
-	updateMyColour()
 	
 	#Movement Block
 	if (active==true && self.global_position != targetPos):
@@ -65,10 +58,11 @@ func is_colliding() -> void:
 	for id in get_slide_collision_count():
 		var c = get_slide_collision(id)
 		if c.get_collider() is RigidBody3D:
-			die()
+			rpc("die")
 #above bugs when barrellstuffing slimes idk why
 #nvm am genius
 
+@rpc("any_peer", "call_local")
 func die():
 	var audio_player = AudioStreamPlayer.new()
 	get_parent().get_parent().add_child(audio_player) # Add the player to the scene tree
