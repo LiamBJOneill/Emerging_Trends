@@ -58,11 +58,12 @@ func is_colliding() -> void:
 	for id in get_slide_collision_count():
 		var c = get_slide_collision(id)
 		if c.get_collider() is RigidBody3D:
-			rpc("die")
+			if(multiplayer.is_server()):
+				rpc("die")
 #above bugs when barrellstuffing slimes idk why
 #nvm am genius
 
-@rpc("any_peer", "call_local")
+@rpc("authority", "call_local")
 func die():
 	var audio_player = AudioStreamPlayer.new()
 	get_parent().get_parent().add_child(audio_player) # Add the player to the scene tree

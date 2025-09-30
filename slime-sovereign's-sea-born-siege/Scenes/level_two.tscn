@@ -152,15 +152,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -46.73635, 0)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="hillandwaterplane/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_hwt33")
 
-[node name="SlimeSpawnerContainer7" parent="." instance=ExtResource("7_ye0dk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -40, 140)
-
-[node name="SlimeSpawnerContainer8" parent="." instance=ExtResource("7_ye0dk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -40, -140)
-
-[node name="SlimeSpawnerContainer9" parent="." instance=ExtResource("7_ye0dk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 140, -40, 0)
-
 [node name="SlimeSpawnerContainer10" parent="." instance=ExtResource("7_ye0dk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -140, -40, 0)
 
